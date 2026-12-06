@@ -320,7 +320,7 @@ window.CARGO_SEARCH_INDEX = [
 "t": "AM Best Rating이란? — 글로벌 보험 신용평가 표준",
 "u": "/am-best.html",
 "c": "안내",
-"d": "AM Best는 1899년 설립된 글로벌 보험 신용평가 기관. cargoinsu.com 파트너 보험회사 7사 모두 AM Best A급 이상 (Chubb A++ · DB A+ · AIG · KB · 메리츠 · 현대해상 A) — B/L · AWB · 해상 운송 거래의 표준 신뢰지표. 화물보",
+"d": "AM Best는 1899년 설립된 글로벌 보험 신용평가 기관. cargoinsu.com 파트너 보험회사 7사 모두 AM Best A급 이상 (Chubb · 삼성화재 A++ · DB A+ · AIG · KB · 메리츠 · 현대해상 A) — B/L · AWB · 해상 운송 거래의 표준 신뢰지표. 화물보",
 "k": "AM Best Rating이란? 글로벌 보험 신용평가의 표준 AM Best  AM Best Rating  AM Best 등급  FSR  A++  A+  A  Superior  Excellent  보험 신용평가  적하보험  해상보험  운송보험  B/L 보험회사 등급  AWB 보험회사 등급  Chubb  DB손해보험  AIG  KB손해보험  메리츠화재  현대해상"
 }
 ];
