@@ -1,0 +1,45 @@
+# IndexNow 자동 제출 (네이버·Bing) — main 푸시 때 바뀐 HTML 페이지만 제출
+# 2026-12-06 추가. 끄려면 이 파일을 삭제하세요.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Collect changed URLs
+        id: urls
+        run: |
+          git diff --name-only --diff-filter=AM HEAD~1 HEAD -- '*.html' \
+            | grep -vE '^(_bak|n2n_backups|Claude outputs|marketing|forms|tools|partner|assets)/|\.bak|google[A-Za-z0-9_-]+\.html$' \
+            | sed -E 's#(^|/)index\.html$#\1#'  \
+            | sed -E 's#^#https://cargoinsu.com/#' | head -500 > urls.txt || true
+          echo "count=$(wc -l < urls.txt)" >> "$GITHUB_OUTPUT"
+          cat urls.txt
+      - name: Wait for Cloudflare Pages deploy
+        if: steps.urls.outputs.count != '0'
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS "https://cargoinsu.com/08edf6950e3941e3b1c7460473053c21.txt" | grep -q "08edf6950e3941e3b1c7460473053c21"; then echo "key live"; break; fi
+            sleep 15
+          done
+          sleep 90
+      - name: Submit to IndexNow (Naver, Bing)
+        if: steps.urls.outputs.count != '0'
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          urls=[u.strip() for u in open('urls.txt') if u.strip()]
+          body=json.dumps({"host":"cargoinsu.com","key":"08edf6950e3941e3b1c7460473053c21","keyLocation":"https://cargoinsu.com/08edf6950e3941e3b1c7460473053c21.txt","urlList":urls}).encode()
+          for ep in ["https://searchadvisor.naver.com/indexnow","https://api.indexnow.org/indexnow"]:
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(ep,data=body,headers={"Content-Type":"application/json; charset=utf-8"}),timeout=30)
+                  print(ep, r.status)
+              except Exception as e:
+                  print(ep, "ERROR", e)
+          PY
