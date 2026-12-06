@@ -7542,3 +7542,18 @@ html body .right-quick {
   }
 }
 /* ================ END N2N-LANG-SWITCH-20260829 ================ */
+
+/* ==== N2N-MOBILE-SEARCH (2026-12-06) — 모바일 헤더 검색 아이콘. 되돌리려면 이 블록 삭제 ==== */
+.msh-search-btn { display: none; }
+@media (max-width: 780px) {
+  .mobile-sticky-header .msh-search-btn {
+    display: inline-flex !important; align-items: center; justify-content: center;
+    flex: 0 0 auto; width: 36px; height: 34px; padding: 0; margin: 0 8px 0 0;
+    border: 1px solid #0B2818; border-radius: 6px; background: #fff; color: #0B2818;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+}
+@media (max-width: 420px) {
+  .mobile-sticky-header .msh-search-btn { width: 32px; height: 30px; margin-right: 6px; }
+}
+/* ==== END N2N-MOBILE-SEARCH ==== */

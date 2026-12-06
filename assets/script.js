@@ -187,8 +187,25 @@
         '<img src="' + logoSrc + '" alt="N2N Insurance Brokerage / cargoinsu.com">' +
       '</a>' +
       '<a class="msh-lang" href="' + langHref + '" hreflang="' + (LANG === 'en' ? 'ko' : 'en') + '" aria-label="' + langAria + '" style="flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 9px;margin-right:8px;border:1px solid #0B2818;border-radius:6px;color:#0B2818;font-size:12px;font-weight:700;letter-spacing:.04em;text-decoration:none;line-height:1;">' + langLabel + '</a>' +
+      '<button type="button" class="msh-search-btn" aria-label="' + L('상품 검색','Search products') + '"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="15.6" y1="15.6" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' +
       '<a class="msh-cta" href="' + consultHref + '">' + L('상담신청','Consult') + '</a>';
     document.body.insertBefore(header, document.body.firstChild);
+    /* 2026-12-06: 모바일 검색 아이콘 — 국문 페이지는 메뉴 맨 위 검색창(search.js)을 열어 포커스,
+       검색창이 없는 페이지(영문·일부 카드형)는 n2nib.com 상품 검색으로 이동 */
+    var searchBtn = header.querySelector('.msh-search-btn');
+    if (searchBtn) {
+      searchBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var inp = document.getElementById('cgSearchInput');
+        if (!inp) { location.href = 'https://n2nib.com/' + (LANG === 'en' ? 'en/' : '') + 'search'; return; }
+        var gnbList = document.querySelector('.gnb > ul');
+        if (gnbList && !gnbList.classList.contains('open')) {
+          var mb = header.querySelector('.msh-menu'); if (mb) mb.click();
+        }
+        setTimeout(function () { inp.focus(); inp.scrollIntoView({ block: 'center' }); }, 120);
+      });
+    }
     var newMenuBtn = header.querySelector('.msh-menu');
     if (newMenuBtn) {
       newMenuBtn.addEventListener('click', function(e){
