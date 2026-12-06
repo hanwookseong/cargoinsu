@@ -3,3 +3,29 @@ Allow: /
 Disallow: /forms/
 
 Sitemap: https://cargoinsu.com/sitemap.xml
+
+# --- AI model training crawlers: blocked (2026-12-07) ---
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+# --- AI search / answer-citation crawlers: allowed (AEO) ---
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /forms/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /forms/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /forms/
